@@ -1,0 +1,98 @@
+---
+title: "Writing an IEEE Access Article With Quarto"
+author:
+  - name: Alex Researcher
+    email: alex@example.org
+    corresponding: true
+    ieee-membership: "Member, IEEE"
+    affiliations:
+      - ref: lab
+  - name: Sam Scientist
+    affiliations:
+      - ref: lab
+      - ref: institute
+affiliations:
+  - id: lab
+    name: Example University
+    department: Department of Electrical Engineering
+    city: Bandung
+    country: Indonesia
+  - id: institute
+    name: Example Research Institute
+    city: Jakarta
+    country: Indonesia
+abstract: |
+  Reproducible scientific writing benefits from a workflow that keeps narrative,
+  mathematics, figures, and references together. This example demonstrates a
+  Quarto extension for preparing an IEEE Access manuscript using the journal's
+  LaTeX document class. Authors describe their article in Markdown and provide
+  structured metadata for names, affiliations, correspondence, and funding. The
+  extension translates that information into the title block expected by the
+  publisher while retaining the supplied typography and page layout. A small
+  mathematical example illustrates numbered equations and cross references,
+  and a sample citation demonstrates the numerical bibliography style. The
+  resulting document contains the two column article body, an abstract,
+  keywords, references, and author biographies. Both the rendered PDF and the
+  generated LaTeX source remain available for inspection and further editing.
+  This example is intended as a practical starting point for a manuscript;
+  authors should replace its illustrative content with their research and
+  verify the completed article against the journal's current submission
+  requirements before submission.
+keywords: [IEEE Access, LaTeX, Quarto, reproducible research]
+bibliography: bibliography.bib
+format:
+  access-pdf: default
+access:
+  history: "Manuscript prepared for submission to IEEE Access."
+  running-head: "Researcher et al.: Writing an IEEE Access Article With Quarto"
+  funding: "Replace this text with your funding statement, or remove this field."
+  biographies:
+    - name: Alex Researcher
+      text: "is a researcher in electrical engineering. Replace this example with the author's biography."
+    - name: Sam Scientist
+      text: "studies reproducible computational methods. Replace this example with the author's biography."
+---
+
+# Introduction {#sec-introduction}
+
+This article uses the official IEEE Access class, including its fonts,
+colors, title block, and two column layout. Write sections in Markdown
+and cite sources using normal Quarto syntax, for example @shannon1948.
+
+# Methods
+
+For a discrete random variable with probabilities $p_i$, entropy is
+
+$$
+H(X) = -\sum_{i=1}^{n} p_i \log_2 p_i.
+$$ {#eq-entropy}
+
+@eq-entropy provides a compact example of a numbered equation.
+The following list summarizes a typical authoring workflow:
+
+1. Replace the title, authors, affiliations, and abstract.
+2. Write the manuscript and add references to `bibliography.bib`.
+3. Render the article and review the generated PDF and LaTeX source.
+
+# Results
+
+The format preserves IEEE Access typography while supporting ordinary
+Quarto cross references such as @sec-introduction. @tbl-example
+shows a small illustrative comparison.
+
+| Method | Score |
+|:-------|------:|
+| Baseline | 0.81 |
+| Proposed | 0.89 |
+
+: Illustrative scores; replace with actual research results. {#tbl-example}
+
+# Conclusion
+
+The extension makes IEEE Access articles available through the
+`access-pdf` format. Replace the sample content and biographies before
+preparing a real submission.
+
+# Acknowledgment {.unnumbered}
+
+Add acknowledgments here when needed.

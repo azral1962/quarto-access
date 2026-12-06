@@ -1,0 +1,23 @@
+/.upstream/
+/.quarto/
+/tmp/
+/template.tex
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+/template_files/
+/tmp-debug.log
+# Quarto copies these publisher assets beside the input at render time.
+/*.cls
+/*.bst
+/*.sty
+/*.pfb
+/*.tfm
+/*.map
+/*.fd
+/*.png
+
+/.luarc.json

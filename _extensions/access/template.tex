@@ -1,0 +1,93 @@
+% IEEE Access wrapper. Publisher class and font files are unchanged.
+$passoptions.latex()$
+\documentclass[$for(classoption)$$classoption$$sep$,$endfor$]{ieeeaccess}
+\usepackage{iftex}
+\ifPDFTeX\else
+  \PackageError{quarto-access}{IEEE Access requires pdfLaTeX}{Set pdf-engine: pdflatex.}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx,textcomp,bm}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{booktabs,array}
+% Quarto loads caption for cross references. Restore the publisher's
+% main-caption renderer after those packages initialize.
+\makeatletter
+\let\access@makecaption\@makecaption
+\makeatother
+% Preserve the bold-math setup supplied in IEEE's access.tex.
+\makeatletter
+\AtBeginDocument{\DeclareMathVersion{bold}
+\SetSymbolFont{operators}{bold}{T1}{times}{b}{n}
+\SetSymbolFont{NewLetters}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathrm}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathit}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathbf}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathtt}{bold}{OT1}{pcr}{b}{n}
+\SetSymbolFont{symbols}{bold}{OMS}{cmsy}{b}{n}
+\renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
+\makeatother
+$common.latex()$
+$after-header-includes.latex()$
+$hypersetup.latex()$
+\makeatletter
+\AtBeginDocument{%
+  \let\@makecaption\access@makecaption
+  \renewcommand{\tablename}{TABLE}%
+  \renewcommand{\figurename}{FIGURE}}
+\makeatother
+
+\begin{document}
+$if(access.history)$\history{$access.history$}$endif$
+\doi{$if(doi)$$doi$$else$Pending assignment$endif$}
+\vol{$if(access.volume)$$access.volume$$else$XX$endif$}
+\year{$if(access.year)$$access.year$$else$XXXX$endif$}
+\title{$title$$if(subtitle)$: $subtitle$$endif$}
+\author{$for(by-author)$\uppercase{$by-author.name.literal$}$if(by-author.affiliations)$\authorrefmark{$for(by-author.affiliations)$$by-author.affiliations.number$$sep$,$endfor$}$endif$$if(by-author.metadata.ieee-membership)$, \IEEEmembership{$by-author.metadata.ieee-membership$}$endif$$sep$, $endfor$}
+$for(by-affiliation)$
+\address[$by-affiliation.number$]{$if(by-affiliation.department)$$by-affiliation.department$, $endif$$by-affiliation.name$$if(by-affiliation.address)$, $by-affiliation.address$$endif$$if(by-affiliation.city)$, $by-affiliation.city$$endif$$if(by-affiliation.region)$, $by-affiliation.region$$endif$$if(by-affiliation.postal-code)$ $by-affiliation.postal-code$$endif$$if(by-affiliation.country)$, $by-affiliation.country$$endif$}
+$endfor$
+$if(access.funding)$\tfootnote{$access.funding$}$endif$
+$if(access.running-head)$
+\markboth{$access.running-head$}{$access.running-head$}
+$endif$
+$if(access.corresponding-author)$
+\corresp{$access.corresponding-author$}
+$else$
+$for(by-author)$$if(by-author.attributes.corresponding)$
+\corresp{Corresponding author: $by-author.name.literal$$if(by-author.email)$ (e-mail: $by-author.email$)$endif$.}
+$endif$$endfor$
+$endif$
+$if(abstract)$
+\begin{abstract}
+$abstract$
+\end{abstract}
+$endif$
+$if(keywords)$
+\begin{keywords}
+$for(keywords)$$keywords$$sep$, $endfor$
+\end{keywords}
+$endif$
+\titlepgskip=-21pt
+\maketitle
+$for(include-before)$$include-before$
+$endfor$
+$body$
+$if(nocite-ids)$\nocite{$for(nocite-ids)$$it$$sep$, $endfor$}$endif$
+$biblio.tex()$
+$for(access.biographies)$
+$if(access.biographies.photo)$
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{$access.biographies.photo$}}]{$access.biographies.name$}
+$access.biographies.text$
+\end{IEEEbiography}
+$else$
+\begin{IEEEbiographynophoto}{$access.biographies.name$}
+$access.biographies.text$
+\end{IEEEbiographynophoto}
+$endif$
+$endfor$
+$for(include-after)$$include-after$
+$endfor$
+\EOD
+\end{document}
