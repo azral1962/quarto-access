@@ -1,25 +1,26 @@
 ---
 title: "Writing an IEEE Access Article With Quarto"
 author:
-  - name: Alex Researcher
-    email: alex@example.org
+  - name: First F. Author
+    email: first@example.org
     corresponding: true
     ieee-membership: "Member, IEEE"
     affiliations:
-      - ref: lab
-  - name: Sam Scientist
+      - ref: itb
+  - name: Second S. Author
     affiliations:
-      - ref: lab
-      - ref: institute
+      - ref: itb
+      - ref: ukm
 affiliations:
-  - id: lab
-    name: Example University
-    department: Department of Electrical Engineering
+  - id: itb
+    name: Institut Teknologi Bandung
+    department: Sekolah Teknik Elektro dan Informatika
     city: Bandung
     country: Indonesia
-  - id: institute
-    name: Example Research Institute
-    city: Jakarta
+  - id: ukm
+    name: Universitas Kristen Maranatha
+    department: Fakultas Teknologi dan Rekayasa Cerdas
+    city: Bandung
     country: Indonesia
 abstract: |
   Reproducible scientific writing benefits from a workflow that keeps narrative,
@@ -44,12 +45,12 @@ format:
   access-pdf: default
 access:
   history: "Manuscript prepared for submission to IEEE Access."
-  running-head: "Researcher et al.: Writing an IEEE Access Article With Quarto"
+  running-head: "Author et al.: Writing an IEEE Access Article With Quarto"
   funding: "Replace this text with your funding statement, or remove this field."
   biographies:
-    - name: Alex Researcher
+    - name: First F. Author
       text: "is a researcher in electrical engineering. Replace this example with the author's biography."
-    - name: Sam Scientist
+    - name: Second S. Author
       text: "studies reproducible computational methods. Replace this example with the author's biography."
 ---
 

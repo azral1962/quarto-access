@@ -6,15 +6,15 @@ Push-Location $testRoot
 try {
     & quarto add $repoRoot --no-prompt
     if ($LASTEXITCODE -ne 0) { throw 'Local extension installation failed.' }
-    Copy-Item (Join-Path $repoRoot 'template.qmd') article.qmd
-    Copy-Item (Join-Path $repoRoot 'bibliography.bib') bibliography.bib
+    Copy-Item (Join-Path $repoRoot 'example/template.qmd') article.qmd
+    Copy-Item (Join-Path $repoRoot 'example/bibliography.bib') bibliography.bib
     Copy-Item (Join-Path $repoRoot '_extensions/access/logo.png') test-image.png
     $article = Get-Content article.qmd -Raw
-    $article = $article.Replace('    - name: Alex Researcher' + "`n" + '      text:',
-        '    - name: Alex Researcher' + "`n" + '      photo: test-image.png' + "`n" + '      text:')
+    $article = $article.Replace('    - name: First F. Author' + "`n" + '      text:',
+        '    - name: First F. Author' + "`n" + '      photo: test-image.png' + "`n" + '      text:')
     # Normalize line endings before the replacement on Windows as well.
     if ($article -notmatch 'photo:') {
-        $article = $article -replace '(    - name: Alex Researcher\r?\n)', ('$1' + "      photo: test-image.png`n")
+        $article = $article -replace '(    - name: First F\. Author\r?\n)', ('$1' + "      photo: test-image.png`n")
     }
     $article += @'
 

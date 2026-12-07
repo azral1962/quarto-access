@@ -2,6 +2,16 @@
 /.quarto/
 /tmp/
 /template.tex
+/example/template.tex
+/example/template_files/
+/example/*.cls
+/example/*.bst
+/example/*.sty
+/example/*.pfb
+/example/*.tfm
+/example/*.map
+/example/*.fd
+/example/*.png
 *.aux
 *.bbl
 *.blg
@@ -21,3 +31,5 @@
 /*.png
 
 /.luarc.json
+
+**/*.quarto_ipynb

@@ -19,12 +19,17 @@ does not replace IEEE's fonts or geometry with Quarto's default article settings
 From this folder:
 
 ```powershell
-quarto render template.qmd --to access-pdf
+quarto render example/template.qmd --to access-pdf
 ```
 
-Edit `template.qmd` and `bibliography.bib` to write your article. Rendering leaves
+Edit `example/template.qmd` and `example/bibliography.bib` to write your article. Rendering leaves
 `template.pdf`, `template.tex`, and copies of the publisher's resources beside the
 input document. Those resources are needed to compile the `.tex` independently.
+All example sources, generated outputs, and copied LaTeX resources stay inside
+`example/`, keeping the repository root clear. The reusable extension and its
+original publisher assets remain in `_extensions/access/`.
+`_quarto.yml` makes the extension available to the article in that subfolder;
+running `quarto render` from the repository root also renders the example.
 
 To install the extension into an existing project, run from that project:
 
@@ -36,6 +41,7 @@ To start a new article in an empty directory:
 
 ```powershell
 quarto use template C:/github/quarto-access
+quarto render example/template.qmd --to access-pdf
 ```
 
 For other machines, replace the local path with your checkout path. Once published
@@ -48,13 +54,13 @@ is assumed or created by this project.
 ---
 title: "Your Article Title"
 author:
-  - name: First Author
+  - name: First F. Author
     email: first@example.org
     corresponding: true
     ieee-membership: "Member, IEEE"
     affiliations:
       - ref: university
-  - name: Second Author
+  - name: Second S. Author
     affiliations:
       - ref: university
 affiliations:
@@ -74,9 +80,9 @@ access:
   running-head: "Author et al.: Short Article Title"
   funding: "This work was supported by ..."
   biographies:
-    - name: First Author
+    - name: First F. Author
       text: "received the ... degree from ..."
-    - name: Second Author
+    - name: Second S. Author
       photo: figures/second-author.png
       text: "is currently ..."
 ---
@@ -142,4 +148,4 @@ page. See `THIRD-PARTY-NOTICES.md` for provenance and licensing boundaries.
 Run `./tests/smoke.ps1` in PowerShell. It installs the extension into a separate
 temporary article, renders citations, cross references, a Markdown table, a
 figure, and a biography with a photo, then checks the generated source and log.
-The checked example PDF is `template.pdf`.
+The checked example PDF is `example/template.pdf`.
